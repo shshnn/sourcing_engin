@@ -101,7 +101,37 @@ button:disabled {
 }
 
 .result-area strong {
+  display: block;
   font-size: 24px;
+  overflow-wrap: anywhere;
+}
+
+.result-details {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 8px 12px;
+  margin: 16px 0 0;
+  color: #475569;
+  font-size: 14px;
+}
+
+.result-details dt {
+  font-weight: 700;
+}
+
+.result-details dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.manual-title {
+  display: grid;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.manual-title input {
+  width: 100%;
 }
 
 .error {

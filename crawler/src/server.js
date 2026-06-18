@@ -20,9 +20,15 @@ app.post('/extract', async (req, res) => {
   try {
     const normalizedUrl = normalizeCoupangUrl(url);
 
-    browser = await chromium.launch({ headless: true });
+    browser = await chromium.launch({
+      headless: false,
+      channel: 'chrome',
+      args: ['--start-maximized'],
+    });
     const page = await browser.newPage({
+      viewport: null,
       locale: 'ko-KR',
+      timezoneId: 'Asia/Seoul',
       userAgent:
         'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36',
     });

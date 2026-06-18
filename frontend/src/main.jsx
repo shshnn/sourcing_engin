@@ -4,7 +4,8 @@ import './styles.css';
 
 function App() {
   const [url, setUrl] = useState('');
-  const [title, setTitle] = useState('');
+  const [result, setResult] = useState(null);
+  const [manualTitle, setManualTitle] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -12,7 +13,8 @@ function App() {
     event.preventDefault();
     setLoading(true);
     setError('');
-    setTitle('');
+    setResult(null);
+    setManualTitle('');
 
     try {
       const response = await fetch('http://localhost:8080/api/product/analyze', {
@@ -28,13 +30,15 @@ function App() {
       }
 
       const data = await response.json();
-      setTitle(data.title);
+      setResult(data);
     } catch (err) {
       setError('Unable to analyze product.');
     } finally {
       setLoading(false);
     }
   }
+
+  const manualRequired = result?.title === 'MANUAL_REQUIRED';
 
   return (
     <main className="page">
@@ -58,10 +62,60 @@ function App() {
         </form>
         <div className="result-area" aria-live="polite">
           {error && <p className="error">{error}</p>}
-          {title && (
+          {result && (
             <>
               <span>Result</span>
-              <strong>{title}</strong>
+              <strong>{result.title}</strong>
+              <dl className="result-details">
+                {result.productId && (
+                  <>
+                    <dt>Product ID</dt>
+                    <dd>{result.productId}</dd>
+                  </>
+                )}
+                {result.itemId && (
+                  <>
+                    <dt>Item ID</dt>
+                    <dd>{result.itemId}</dd>
+                  </>
+                )}
+                {result.normalizedUrl && (
+                  <>
+                    <dt>Normalized URL</dt>
+                    <dd>{result.normalizedUrl}</dd>
+                  </>
+                )}
+                {result.statusCode && (
+                  <>
+                    <dt>Status</dt>
+                    <dd>{result.statusCode}</dd>
+                  </>
+                )}
+                {result.source && (
+                  <>
+                    <dt>Source</dt>
+                    <dd>{result.source}</dd>
+                  </>
+                )}
+                {result.message && (
+                  <>
+                    <dt>Message</dt>
+                    <dd>{result.message}</dd>
+                  </>
+                )}
+              </dl>
+              {manualRequired && (
+                <div className="manual-title">
+                  <label htmlFor="manual-title">Title</label>
+                  <input
+                    id="manual-title"
+                    type="text"
+                    value={manualTitle}
+                    onChange={(event) => setManualTitle(event.target.value)}
+                    placeholder="Enter product title manually"
+                  />
+                </div>
+              )}
             </>
           )}
         </div>
